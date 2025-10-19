@@ -6,10 +6,6 @@ import { NextResponse, NextRequest } from 'next/server'
 const i18nMiddleware = createMiddleware(routing)
 
 export default async function middleware(req: NextRequest) {
-    if (process.env.NEXTAUTH_URL_INTERNAL) {
-        process.env.NEXTAUTH_URL = process.env.NEXTAUTH_URL_INTERNAL
-    }
-
     const secureCookie = process.env.NODE_ENV === 'production'
 
     const token = await getToken({
